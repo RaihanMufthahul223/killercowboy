@@ -1,0 +1,77 @@
+Fase 1: Fondasi Mesin dan Fisika (Greyboxing)
+Fokus di sini murni pada kode. Jangan gunakan gambar dulu, gunakan pygame.Rect berwarna (misal: kotak biru untuk pemain, kotak abu-abu untuk lantai).
+
+[ ] Mengatur Game Loop dasar (Event, Update, Draw) dan Delta Time (FPS independent).
+
+[ ] Membuat Class Player dengan variabel posisi (x, y) dan kecepatan (vel_x, vel_y).
+
+[ ] Mengimplementasikan gravitasi dan logika melompat.
+
+[ ] Membuat Class untuk lantai/dinding (Tile) dasar.
+
+[ ] Mengimplementasikan Axis-Aligned Bounding Box (AABB) collision agar kotak pemain tidak tembus lantai atau tembok.
+
+[ ] Menyiapkan arsitektur Finite State Machine (FSM) dasar untuk pemain (Idle, Run, Jump, Fall).
+
+
+Fase 2: Mekanik Combat Inti (Sistem 8 Arah)
+Masih menggunakan kotak-kotak, fokus pada logika peluru dan arah yang baru saja kita diskusikan.
+
+[ ] Membaca input keyboard komposit untuk menentukan 8 arah bidikan.
+
+[ ] Membuat Class Bullet dengan vektor kecepatan x dan y berdasarkan 8 arah tersebut.
+
+[ ] Menyiapkan pygame.sprite.Group untuk mengelola peluru yang muncul di layar.
+
+[ ] Menambahkan fungsi kill() otomatis saat peluru keluar layar.
+
+[ ] Membuat Class Musuh (dummy kotak merah) yang diam di tempat.
+
+[ ] Mengimplementasikan pygame.sprite.groupcollide untuk menghancurkan peluru saat menabrak dinding dan menabrak musuh (dummy hilang saat tertembak).
+
+[ ] Membuat sistem Reload dan batasan amunisi (maksimal 6 peluru, tidak bisa menembak saat cooldown/reload).
+
+
+Fase 3: Transisi Visual dan Animasi
+Di sinilah identitas visual leftover_pizzaa mulai masuk. Mengganti semua kotak placeholder dengan pixel art dan menghidupkannya.
+
+[ ] Menggambar spritesheet karakter utama untuk 8 arah (fokus satu arah sisi kanan dulu, lalu gunakan fungsi flip di Pygame).
+
+[ ] Membuat animator function di Pygame untuk memotong (slice) spritesheet dan memainkannya berdasarkan state FSM (animasi berlari, melompat, menembak).
+
+[ ] Menggambar dan memasukkan spritesheet untuk proyektil peluru.
+
+[ ] Mendesain tileset lingkungan pertama (misal: padang pasir atau kota besi berkarat) dan merendernya di layar.
+
+Fase 4: Desain Level dan Kamera
+Mengubah prototipe ruangan tunggal menjadi dunia Metroidvania yang bisa dijelajahi.
+
+[ ] Membuat sistem kamera dinamis (layar mengikuti titik tengah karakter).
+
+[ ] Mengintegrasikan Tiled Map Editor (pytmx) agar kamu bisa mendesain level di aplikasi terpisah dan memuatnya ke Pygame, alih-alih melakukan hardcode posisi lantai.
+
+[ ] Membuat logika transisi ruangan (kamera bergeser atau layar memuat level baru saat karakter mencapai ujung peta).
+
+Fase 5: Musuh dan Artificial Intelligence (AI) Dasar
+Menghidupkan Mecha/Cyborg di dunia Space Western.
+
+[ ] Menggambar spritesheet musuh pertama (misal: drone yang melayang atau cyborg jarak dekat).
+
+[ ] Menulis logika AI sederhana (musuh bergerak bolak-balik di platform, atau mengejar pemain jika masuk dalam radius tertentu).
+
+[ ] Menambahkan logika Damage dan Hit-Point (HP). Pemain bisa mati, musuh bisa mati dengan efek animasi meledak.
+
+[ ] Memisahkan Hitbox serangan dan Hurtbox tubuh jika ada musuh bertipe melee.
+
+Fase 6: Audio dan Game Feel (Juice)
+Fase ini menyatukan semuanya dan membuat game terasa memuaskan untuk dimainkan. Eksplorasi musik dengan sentuhan psychedelic rock yang reverb-heavy akan sangat bersinar di sini.
+
+[ ] Menambahkan Sound Effects (SFX) spasial menggunakan modul pygame.mixer (suara tembakan revolver, dentingan selongsong peluru jatuh, langkah kaki di pasir/besi).
+
+[ ] Mengomposisi dan memasukkan Background Music (BGM) berlapis yang sesuai dengan tema.
+
+[ ] Membuat Particle System sederhana di Pygame (percikan api saat peluru mengenai besi, kepulan asap dari moncong senjata).
+
+[ ] Mengimplementasikan Screen Shake (kamera bergetar sedikit) setiap kali revolver ditembakkan atau pemain terkena damage.
+
+[ ] Menggambar dan memprogram User Interface (UI) di sudut layar (nyawa karakter dan indikator silinder 6 peluru).
